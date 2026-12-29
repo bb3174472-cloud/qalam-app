@@ -1,0 +1,6 @@
+{
+  "name": "Qalam Word Processor",
+  "description": "Offline-first Arabic (RTL) and English (LTR) word processor built with React, Vite, TypeScript, and Capacitor for Android.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
