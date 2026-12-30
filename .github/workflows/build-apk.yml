@@ -34,8 +34,11 @@ jobs:
       - name: Setup Capacitor Android
         run: |
           npm install --legacy-peer-deps @capacitor/core@9 @capacitor/cli@9 @capacitor/android@9
-          if [ ! -d "android" ]; then
+          # شغّل init فقط إذا لم يوجد ملف الإعدادات
+          if [ ! -f "capacitor.config.ts" ] && [ ! -f "capacitor.config.json" ]; then
             npx cap init "Qalam" "com.qalam.wordprocessor" --web-dir=dist
+          fi
+          if [ ! -d "android" ]; then
             npx cap add android
           fi
           npx cap copy android
