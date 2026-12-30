@@ -23,7 +23,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
       - name: Install dependencies
         run: npm install --legacy-peer-deps
@@ -33,7 +33,7 @@ jobs:
 
       - name: Setup Capacitor Android
         run: |
-          npm install --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
+          npm install --legacy-peer-deps @capacitor/core@9 @capacitor/cli@9 @capacitor/android@9
           if [ ! -d "android" ]; then
             npx cap init "Qalam" "com.qalam.wordprocessor" --web-dir=dist
             npx cap add android
