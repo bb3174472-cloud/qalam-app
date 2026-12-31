@@ -1365,9 +1365,19 @@ export const DocumentCanvas: React.FC<DocumentCanvasProps> = ({
                     fontSize: `${settings.defaultFontSize}px`,
                     lineHeight: settings.lineSpacing,
                   }}
-                  onInput={(e) => {
+                  onCompositionStart={() => {
+                    composingRef.current = true;
+                  }}
+                  onCompositionEnd={(e) => {
+                    composingRef.current = false;
                     disableNativeImageDrag();
                     onInput((e.currentTarget as HTMLDivElement).innerHTML);
+                  }}
+                  onInput={(e) => {
+                    if (!composingRef.current && !(e.nativeEvent as any).isComposing) {
+                      disableNativeImageDrag();
+                      onInput((e.currentTarget as HTMLDivElement).innerHTML);
+                    }
                   }}
                   onKeyUp={onSelectionCheck}
                   onMouseUp={() => {
